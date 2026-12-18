@@ -1,0 +1,11 @@
+﻿{
+  "slug": "mclaren-gt3",
+  "title": "McLaren GT3",
+  "description": "A race-bred McLaren in pearl white with a carbon aero kit, parked on a mirror-still lake beneath a sculpted mountain range.",
+  "status": "published",
+  "year": "2026",
+  "cover": "render-01.png",
+  "images": ["render-01.png"],
+  "created": "2026-12-17T22:00:00.000Z",
+  "updated": "2026-12-17T22:00:00.000Z"
+}

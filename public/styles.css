@@ -86,3 +86,4 @@ footer{padding:36px clamp(20px,4vw,56px);display:flex;justify-content:space-betw
 .pager a{opacity:.6;transition:opacity .3s}.pager a:hover{opacity:1}
 .pager small{display:block;font:300 11px Inter;letter-spacing:.26em;color:var(--silver)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+.logo{display:inline-flex;align-items:center;gap:12px}.logo .mark{width:34px;height:34px;border-radius:50%}

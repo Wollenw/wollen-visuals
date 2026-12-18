@@ -1,6 +1,7 @@
 const CATS = ["ALL", "AUTOMOTIVE", "PRODUCT VISUALIZATION", "EXPERIMENTAL CGI", "COMMERCIAL WORK"];
-const EMAIL = "hello@wollenvisuals.com";
-const IG = "https://instagram.com/wollenvisuals";
+const EMAIL = "ethanlucasw6@gmail.com";
+const IG = "https://www.instagram.com/wollen_visuals/";
+const PHONE = "618-974-6448";
 const app = document.getElementById("app");
 const nav = document.getElementById("nav");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -41,7 +42,7 @@ const home = () => {
 <section class="contact" id="contact"><div class="contact-in">
   <h2 class="fade">Let’s create<br>something.</h2>
   <div class="fade"><p>Commercial visualization inquiries and creative collaborations.</p>
-  <div class="links"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram ↗</a></div></div>
+  <div class="links"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="tel:+1${PHONE.replace(/\D/g,'')}">${PHONE}</a><a href="${IG}" target="_blank" rel="noopener">Instagram ↗</a></div></div>
 </div></section>
 <footer><span>© ${new Date().getFullYear()} WOLLEN VISUALS</span><span>3D VISUALIZATION &amp; CGI</span></footer>`;
 };

@@ -1,0 +1,11 @@
+{
+  "slug": "bmw-e30-widebody",
+  "title": "BMW E30 Widebody",
+  "description": "A widebody E30 resting on a still mountain lake. The same car is shown at day and under a starlit dusk, studying deep red paint, forged wheels and mirror-like water reflections.",
+  "status": "published",
+  "year": "2026",
+  "cover": "render-01.png",
+  "images": ["render-01.png", "render-02.png"],
+  "created": "2026-12-17T20:00:00.000Z",
+  "updated": "2026-12-17T20:00:00.000Z"
+}

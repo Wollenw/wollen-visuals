@@ -1,0 +1,5 @@
+node_modules
+.admin.json
+.vercel
+public/work
+public/projects.json

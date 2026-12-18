@@ -1,0 +1,11 @@
+{
+  "slug": "koenigsegg-jesko",
+  "title": "Koenigsegg Jesko",
+  "description": "A white Jesko with green accents on a mountain road, rendered from three angles. Carbon aero, forged wheels and matte paint under soft overcast and dusk light.",
+  "status": "published",
+  "year": "2026",
+  "cover": "render-01.png",
+  "images": ["render-01.png", "render-02.png", "render-03.png"],
+  "created": "2026-12-17T21:00:00.000Z",
+  "updated": "2026-12-17T21:00:00.000Z"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "ferrari-f40",
+  "title": "Ferrari F40",
+  "description": "A classic Ferrari F40 in red, set against a painterly mountain valley and a glassy lake. Focus on form, surface and reflection.",
+  "status": "published",
+  "year": "2026",
+  "cover": "render-01.png",
+  "images": ["render-01.png", "render-02.png"],
+  "created": "2026-12-17T19:00:00.000Z",
+  "updated": "2026-12-17T19:00:00.000Z"
+}

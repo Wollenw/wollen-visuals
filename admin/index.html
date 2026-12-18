@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project Library — WOLLEN VISUALS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050505;--char:#111;--line:#222;--silver:#c4c4c4;--white:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font:300 15px/1.6 Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);z-index:5}
+.top b{font:800 13px Syne;letter-spacing:.26em}.top small{color:#777;letter-spacing:.2em;margin-left:14px;font-size:11px}
+.top div{display:flex;gap:22px;align-items:center;font-size:11px;letter-spacing:.2em;color:var(--silver)}
+.btn{background:none;border:1px solid #555;padding:10px 20px;font-size:11px;letter-spacing:.24em;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--white);color:#000;border-color:var(--white)}
+.btn.solid{background:var(--white);color:#000;border-color:var(--white)}.btn.solid:hover{background:#c4c4c4}
+.btn.danger:hover{background:#7a2b2b;border-color:#7a2b2b;color:#fff}
+main{max-width:1280px;margin:0 auto;padding:40px 32px 100px}
+h1{font:800 clamp(28px,4vw,48px) Syne;margin-bottom:6px}
+.sub{color:#888;margin-bottom:34px}
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:30px}
+.folders{margin:20px 0 40px;font-size:12px;color:#777;line-height:2}
+.folders code{color:var(--silver)}
+.group{margin-bottom:44px}
+.group h2{font:500 11px Inter;letter-spacing:.3em;color:var(--silver);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;display:flex;justify-content:space-between}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.pc{cursor:pointer;background:var(--char);border:1px solid transparent;transition:.3s}
+.pc:hover{border-color:#444}
+.pc .t{aspect-ratio:4/3;background:#0a0a0a;display:grid;place-items:center;color:#444;font-size:11px;letter-spacing:.2em;overflow:hidden}
+.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .m{padding:12px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pc h3{font:500 14px Inter;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:9px;letter-spacing:.2em;padding:3px 8px;border:1px solid #444;color:#999}
+.tag.pub{border-color:#c4c4c4;color:#f5f5f5}
+.empty{color:#555;font-size:13px}
+.login{max-width:360px;margin:20vh auto;padding:0 24px;text-align:center}
+.login input{width:100%;margin:26px 0 14px}
+input[type=text],input[type=password],select,textarea{background:var(--char);border:1px solid var(--line);padding:12px 14px;width:100%;outline:0}
+input:focus,select:focus,textarea:focus{border-color:#777}
+textarea{min-height:140px;resize:vertical}
+label{display:block;font-size:10px;letter-spacing:.26em;color:#888;margin:18px 0 8px}
+.ed{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:48px}
+@media(max-width:900px){.ed{grid-template-columns:1fr}.top{padding:18px}main{padding:30px 18px}}
+.seg{display:flex}.seg button{flex:1;background:none;border:1px solid var(--line);padding:11px;font-size:11px;letter-spacing:.22em;cursor:pointer;color:#888}
+.seg button.on{background:var(--white);color:#000;border-color:var(--white)}
+.drop{border:1px dashed #444;padding:44px 20px;text-align:center;color:#888;cursor:pointer;transition:.3s;margin-bottom:22px}
+.drop.over,.drop:hover{border-color:var(--white);color:var(--white)}
+.drop small{display:block;font-size:11px;color:#666;margin-top:4px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.im{position:relative;background:var(--char)}
+.im img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.im .a{display:flex;justify-content:space-between;gap:4px;padding:6px}
+.im button{background:none;border:0;font-size:10px;letter-spacing:.16em;color:#999;cursor:pointer;padding:4px 6px}
+.im button:hover{color:#fff}
+.im .cv{position:absolute;top:8px;left:8px;background:#f5f5f5;color:#000;font-size:9px;letter-spacing:.2em;padding:3px 8px}
+.msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--white);color:#000;padding:12px 24px;font-size:12px;letter-spacing:.1em;opacity:0;transition:.4s;pointer-events:none;z-index:9}
+.msg.show{opacity:1}
+.prog{height:2px;background:#222;margin:-12px 0 16px;display:none}.prog i{display:block;height:100%;width:0;background:var(--white);transition:width .2s}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="msg" id="msg"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let CATS = [], projects = [];
+
+function toast(t) { const m = $("#msg"); m.textContent = t; m.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => m.classList.remove("show"), 2600); }
+async function api(url, opts = {}) {
+  if (opts.body && !(opts.body instanceof FormData)) { opts.headers = { "Content-Type": "application/json" }; opts.body = JSON.stringify(opts.body); }
+  const r = await fetch(url, opts);
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && !url.includes("login")) { init(); throw new Error("Signed out"); }
+  if (!r.ok) throw new Error(d.error || "Request failed");
+  return d;
+}
+
+async function init() {
+  const me = await api("/api/me");
+  CATS = me.categories;
+  me.admin ? await dashboard() : loginView();
+}
+
+function loginView() {
+  $("#root").innerHTML = `<form class="login"><b style="font:800 14px Syne;letter-spacing:.28em">WOLLEN VISUALS</b>
+    <input type="password" id="pw" placeholder="Admin password" autofocus><button class="btn solid" style="width:100%">SIGN IN</button></form>`;
+  $("form").onsubmit = async (e) => {
+    e.preventDefault();
+    try { await api("/api/login", { method: "POST", body: { password: $("#pw").value } }); init(); } catch (er) { toast(er.message); }
+  };
+}
+
+const shell = (inner) => `<div class="top"><div><b>WOLLEN VISUALS</b><small>PROJECT LIBRARY</small></div>
+  <div><a href="/" target="_blank">VIEW SITE ↗</a><a href="#" id="out">SIGN OUT</a></div></div><main>${inner}</main>`;
+function bindShell() { $("#out").onclick = async (e) => { e.preventDefault(); await api("/api/logout", { method: "POST" }); init(); }; }
+
+async function dashboard() {
+  projects = await api("/api/admin/projects");
+  $("#root").innerHTML = shell(`
+    <div class="bar"><div><h1>Project Library</h1><p class="sub">${projects.length} project${projects.length === 1 ? "" : "s"} · ${projects.filter((p) => p.status === "published").length} published</p></div>
+      <button class="btn solid" id="new">+ NEW PROJECT</button></div>
+    ${CATS.map((c) => {
+      const l = projects.filter((p) => p.category === c);
+      return `<section class="group"><h2><span>/PROJECTS/${esc(c)}</span><span>${l.length}</span></h2>
+        ${l.length ? `<div class="cards">${l.map((p) => `<div class="pc" data-s="${p.slug}"><div class="t">${p.cover ? `<img loading="lazy" src="${p.cover}" alt="">` : "NO IMAGES"}</div>
+          <div class="m"><h3>${esc(p.title)}</h3><span class="tag ${p.status === "published" ? "pub" : ""}">${p.status.toUpperCase()}</span></div></div>`).join("")}</div>` : `<p class="empty">Empty folder</p>`}</section>`;
+    }).join("")}
+    <p class="folders">Files are stored on disk in <code>PROJECTS/&lt;category&gt;/&lt;project&gt;/</code> with a <code>project.json</code> file, so you can back up the library by copying the PROJECTS folder.</p>`);
+  bindShell();
+  $("#new").onclick = createView;
+  document.querySelectorAll(".pc").forEach((c) => (c.onclick = () => editView(projects.find((p) => p.slug === c.dataset.s))));
+}
+
+function createView() {
+  $("#root").innerHTML = shell(`<h1>New project</h1><p class="sub">Create it first, then upload renders.</p>
+    <form style="max-width:560px"><label>TITLE</label><input type="text" id="t" required maxlength="120">
+    <label>CATEGORY</label><select id="c">${CATS.map((c) => `<option>${esc(c)}</option>`).join("")}</select>
+    <label>DESCRIPTION</label><textarea id="d"></textarea>
+    <div class="actions"><button class="btn solid">CREATE &amp; ADD IMAGES</button><button type="button" class="btn" id="x">CANCEL</button></div></form>`);
+  bindShell();
+  $("#x").onclick = dashboard;
+  $("form").onsubmit = async (e) => {
+    e.preventDefault();
+    try { editView(await api("/api/admin/projects", { method: "POST", body: { title: $("#t").value, category: $("#c").value, description: $("#d").value } })); } catch (er) { toast(er.message); }
+  };
+}
+
+function editView(p) {
+  $("#root").innerHTML = shell(`<div class="bar"><div><h1>${esc(p.title)}</h1><p class="sub">/PROJECTS/${esc(p.category)}/${esc(p.slug)}</p></div><button class="btn" id="back">← LIBRARY</button></div>
+    <div class="ed"><div>
+      <label style="margin-top:0">TITLE</label><input type="text" id="t" maxlength="120" value="${esc(p.title)}">
+      <label>CATEGORY</label><select id="c">${CATS.map((c) => `<option ${c === p.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      <label>YEAR</label><input type="text" id="y" maxlength="10" value="${esc(p.year)}">
+      <label>DESCRIPTION</label><textarea id="d">${esc(p.description)}</textarea>
+      <label>STATUS</label><div class="seg"><button data-v="draft" class="${p.status === "draft" ? "on" : ""}">DRAFT</button><button data-v="published" class="${p.status === "published" ? "on" : ""}">PUBLISHED</button></div>
+      <p class="sub" style="margin:10px 0 0;font-size:12px">Drafts are private. Published projects need at least one image.</p>
+      <div class="actions"><button class="btn solid" id="save">SAVE</button><button class="btn danger" id="del">DELETE</button></div>
+    </div><div>
+      <label style="margin-top:0">RENDERS</label>
+      <div class="drop" id="drop">Drop JPG, PNG or WebP renders here or click to browse<small>Multiple files, up to 150 MB each</small></div>
+      <input type="file" id="f" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <div class="prog" id="prog"><i></i></div>
+      <div class="imgs">${p.images.map((i, n) => `<div class="im">${i.file === p.cover ? '<span class="cv">COVER</span>' : ""}<img loading="lazy" src="${i.url}" alt="">
+        <div class="a"><span><button data-m="${n}" data-d="-1">←</button><button data-m="${n}" data-d="1">→</button></span>
+        <span>${i.file === p.cover ? "" : `<button data-cover="${esc(i.file)}">SET COVER</button>`}<button data-rm="${esc(i.file)}">REMOVE</button></span></div></div>`).join("") || '<p class="empty">No images yet</p>'}</div>
+    </div></div>`);
+  bindShell();
+  const A = "/api/admin/projects/" + p.slug;
+  const refresh = (np) => editView(np);
+  const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message); } };
+  $("#back").onclick = dashboard;
+  let status = p.status;
+  document.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { status = b.dataset.v; document.querySelectorAll(".seg button").forEach((x) => x.classList.toggle("on", x === b)); }));
+  $("#save").onclick = guard(async () => {
+    if (status === "published" && !p.images.length) return toast("Add at least one image before publishing");
+    refresh(await api(A, { method: "PUT", body: { title: $("#t").value, category: $("#c").value, year: $("#y").value, description: $("#d").value, status } }));
+    toast("Saved");
+  });
+  $("#del").onclick = guard(async () => {
+    if (!confirm(`Delete "${p.title}" and all its images? This cannot be undone.`)) return;
+    await api(A, { method: "DELETE" }); toast("Deleted"); dashboard();
+  });
+  const send = (files) => {
+    files = [...files].filter((f) => /^image\/(jpeg|png|webp)$/.test(f.type));
+    if (!files.length) return toast("Only JPG, PNG and WebP files");
+    const fd = new FormData(); files.forEach((f) => fd.append("images", f));
+    const x = new XMLHttpRequest(), bar = $("#prog");
+    bar.style.display = "block";
+    x.upload.onprogress = (e) => (bar.firstChild.style.width = (e.loaded / e.total) * 100 + "%");
+    x.onload = () => { let d = {}; try { d = JSON.parse(x.responseText); } catch {} if (x.status === 200) { refresh(d); toast("Uploaded"); } else toast(d.error || "Upload failed"); };
+    x.onerror = () => toast("Upload failed");
+    x.open("POST", A + "/images"); x.send(fd);
+  };
+  const drop = $("#drop");
+  drop.onclick = () => $("#f").click();
+  $("#f").onchange = (e) => send(e.target.files);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files); };
+  document.querySelectorAll("[data-cover]").forEach((b) => (b.onclick = guard(async () => refresh(await api(A, { method: "PUT", body: { cover: b.dataset.cover } })))));
+  document.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = guard(async () => { if (confirm("Remove this image?")) refresh(await api(A + "/images/" + b.dataset.rm, { method: "DELETE" })); })));
+  document.querySelectorAll("[data-m]").forEach((b) => (b.onclick = guard(async () => {
+    const o = p.images.map((i) => i.file), n = +b.dataset.m, m = n + +b.dataset.d;
+    if (m < 0 || m >= o.length) return;
+    [o[n], o[m]] = [o[m], o[n]];
+    refresh(await api(A, { method: "PUT", body: { order: o } }));
+  })));
+}
+init();
+</script>
+</body>
+</html>
